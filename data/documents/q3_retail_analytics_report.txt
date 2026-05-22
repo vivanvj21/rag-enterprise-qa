@@ -1,0 +1,109 @@
+RETAIL ANALYTICS & PERFORMANCE REPORT
+Q3 FY 2023–24 | RetailCo India Pvt Ltd
+Prepared by: Analytics & Insights Team
+Classification: Internal — Confidential
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+EXECUTIVE SUMMARY
+
+Q3 FY24 delivered revenue of ₹842 crore across all channels, representing a 14.3% YoY growth.
+Gross margin improved by 180 bps to 31.2%, driven by favorable commodity pricing and improved
+vendor negotiations. However, stockout events increased by 22% QoQ in the North region, contributing
+to an estimated ₹6.2 crore in lost sales opportunity.
+
+Key highlights:
+- Top-performing category: Beverages (+23% YoY), driven by summer demand and new SKU launches.
+- Worst-performing category: Home Appliances (−4% YoY), impacted by reduced discretionary spend.
+- E-commerce channel grew to 28% of total revenue, up from 21% in Q3 FY23.
+- Customer retention rate: 67.4% (vs. 64.1% last year).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SECTION 1: SALES PERFORMANCE BY CATEGORY
+
+1.1 Beverages
+- Revenue: ₹214 crore (+23% YoY)
+- Volume: 4.2M units sold
+- Top SKU: RetailCo Premium Mango Drink (680K units, ₹31 crore)
+- MAPE achieved by demand planning team: 6.8% (target: <10%)
+- Stockout incidents: 3 (all resolved within 24 hours)
+
+1.2 Snacks & Confectionery
+- Revenue: ₹156 crore (+9% YoY)
+- Volume: 8.9M units sold
+- Note: Margin compressed by 2.1% due to palm oil price spike in July.
+- MAPE: 8.2%
+
+1.3 Personal Care
+- Revenue: ₹98 crore (+6% YoY)
+- Category saw strong growth in premium skincare (sub-segment up 31%).
+- New private label launch contributed ₹7.4 crore in incremental revenue.
+- MAPE: 7.4%
+
+1.4 Staples (Rice, Pulses, Oils)
+- Revenue: ₹188 crore (+11% YoY)
+- Volatile commodity prices required 6 manual forecast overrides in Q3.
+- Achieved 97.1% fill rate vs 98.5% target — flagged for review.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SECTION 2: REGIONAL PERFORMANCE
+
+2.1 South Region (Best Performing)
+- Revenue: ₹262 crore (+19% YoY)
+- Highest fill rate: 98.9%
+- Key driver: New store openings in Tier-2 cities (Madurai, Coimbatore, Hubli).
+
+2.2 North Region (Under Watch)
+- Revenue: ₹198 crore (+8% YoY — below target of 15%)
+- Stockout events: 47 in Q3 (up from 38 in Q2)
+- Root cause: Vendor lead time degradation — primary dairy vendor's OTD fell to 88% (target 95%).
+- Action plan: Dual-vendor strategy initiated for top 50 North SKUs.
+
+2.3 East Region
+- Revenue: ₹172 crore (+12% YoY)
+- Warehouse utilization reached 91% in September — above the 85% comfort threshold.
+- Expansion of Kolkata DC approved for Q1 FY25.
+
+2.4 West Region
+- Revenue: ₹210 crore (+16% YoY)
+- Maharashtra e-commerce penetration: 38% (highest nationally).
+- Quick commerce partnerships (10-minute delivery) launched in Mumbai, Pune.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SECTION 3: SUPPLY CHAIN METRICS
+
+| Metric                   | Q3 FY24  | Q3 FY23  | Target    |
+|--------------------------|----------|----------|-----------|
+| Overall Fill Rate        | 97.3%    | 96.8%    | ≥ 98.5%   |
+| On-Time Delivery (OTD)   | 93.1%    | 94.2%    | ≥ 95%     |
+| Inventory Turnover       | 7.2x     | 6.8x     | ≥ 7.0x    |
+| Days Sales of Inventory  | 50.7 days| 53.7 days| ≤ 52 days |
+| Warehouse Utilization    | 83.4%    | 79.1%    | 80–85%    |
+| Forecast Accuracy (MAPE) | 7.6%     | 9.1%     | < 10%     |
+| Shrinkage Rate           | 0.71%    | 0.83%    | ≤ 0.8%    |
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SECTION 4: INITIATIVES & OUTLOOK
+
+4.1 ML-Driven Demand Planning Rollout
+The Analytics team completed Phase 1 of the ML demand planning rollout across Beverages and
+Personal Care. The XGBoost model achieved MAPE of 6.8% and 7.4% respectively, a significant
+improvement over the previous statistical-only approach (MAPE: 10.2% and 9.8%).
+
+Phase 2 will cover Staples and Snacks in Q4 FY24, with real-time POS integration planned via
+an API feed from the SAP ERP system.
+
+4.2 Self-Serve Analytics Prototype
+The Analytics team demonstrated a Retrieval-Augmented Generation (RAG) prototype to the
+leadership team in September 2023. The system allows business users to query over 500 pages of
+internal reports and SOPs using natural language, with average query latency of under 2 seconds.
+Stakeholders rated the demo 4.4/5.0. Full rollout is pending IT security review.
+
+4.3 Q4 FY24 Outlook
+- Revenue target: ₹960 crore (+14% YoY)
+- Key risk: Festive season demand spike (Diwali) may strain North DC capacity.
+- Mitigation: 15% inventory pre-build for top 200 festive SKUs initiated from October 1.

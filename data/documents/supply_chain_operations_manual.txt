@@ -1,0 +1,102 @@
+SUPPLY CHAIN OPERATIONS MANUAL
+RetailCo India Pvt Ltd — Internal Reference Document
+Version 3.2 | FY 2023–24
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CHAPTER 1: INVENTORY MANAGEMENT POLICY
+
+1.1 Reorder Point Calculation
+The reorder point (ROP) is calculated as:
+    ROP = (Average Daily Demand × Lead Time) + Safety Stock
+
+Safety stock is computed using a 95% service level z-score (z = 1.65):
+    Safety Stock = z × σ_demand × √Lead Time
+
+For fast-moving consumer goods (FMCG) with daily demand variance above 15%,
+safety stock is increased by a 1.2x multiplier.
+
+1.2 ABC Classification
+Products are segmented into three tiers:
+- Class A: Top 20% SKUs driving 80% of revenue. Reviewed weekly.
+- Class B: Next 30% SKUs driving 15% of revenue. Reviewed bi-weekly.
+- Class C: Remaining 50% SKUs driving 5% of revenue. Reviewed monthly.
+
+All Class A SKUs must maintain a minimum fill rate of 98.5%.
+Class B and C fill rate targets are 96% and 93% respectively.
+
+1.3 Stockout Protocol
+When a stockout event is detected (stock on hand = 0 for any Class A SKU):
+1. Automated alert is raised to the regional supply chain manager within 1 hour.
+2. Emergency replenishment order is placed with the primary vendor.
+3. If lead time exceeds 48 hours, substitution from nearest distribution center is triggered.
+4. Root cause analysis (RCA) must be filed within 72 hours of resolution.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CHAPTER 2: DEMAND PLANNING
+
+2.1 Forecasting Methodology
+RetailCo uses a hybrid forecasting approach:
+- Statistical baseline: Holt-Winters Exponential Smoothing for seasonal categories.
+- ML layer: XGBoost model trained on 3 years of historical POS data, promotional calendars,
+  and regional macroeconomic indicators.
+- Human override: Category managers can apply a ±20% manual adjustment with justification.
+
+2.2 Forecast Accuracy KPIs
+The business targets the following accuracy benchmarks:
+- MAPE < 10% for all Tier-1 categories (beverages, personal care, staples).
+- Bias (MPE) within ±3% to avoid systematic over/under-stocking.
+- Forecast reviews are held every Monday at 9:00 AM IST with the planning team.
+
+2.3 Promotional Lift Modeling
+Promotions are classified into three types:
+- Type 1 (Price Discount): Average sales lift of 18–25%.
+- Type 2 (Buy One Get One): Average lift of 30–40%, but increased return rate by 5%.
+- Type 3 (Bundling): Average lift of 12–15% with higher basket size (+22%).
+
+Promotional uplifts are incorporated into the weekly demand plan 4 weeks in advance.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CHAPTER 3: VENDOR & PROCUREMENT
+
+3.1 Vendor Scorecard
+Vendors are evaluated quarterly on four metrics:
+- On-Time Delivery Rate (target: ≥ 95%)
+- Order Fill Rate (target: ≥ 98%)
+- Quality Rejection Rate (target: ≤ 1.5%)
+- Invoice Accuracy Rate (target: ≥ 99%)
+
+Vendors scoring below 85% overall are placed on a Performance Improvement Plan (PIP).
+Vendors on PIP for two consecutive quarters are de-listed.
+
+3.2 Lead Time Standards
+- Tier-1 domestic vendors: 3–5 business days
+- Tier-2 domestic vendors: 7–10 business days
+- Import vendors: 21–45 days (subject to customs clearance)
+
+3.3 Purchase Order Policy
+All POs above ₹5 lakhs require dual approval (procurement manager + CFO sign-off).
+POs above ₹25 lakhs require board-level authorization.
+Emergency POs (raised due to stockout) bypass standard approval if under ₹10 lakhs.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CHAPTER 4: WAREHOUSE OPERATIONS
+
+4.1 Layout Principles
+- Class A SKUs are stored in Zone A (nearest to dispatch dock) to minimize pick time.
+- Cold chain products are maintained between 2°C and 8°C in dedicated refrigerated zones.
+- Hazardous materials are stored in compliant segregated sections per OSHA guidelines.
+
+4.2 Warehouse KPIs
+- Pick accuracy: ≥ 99.8%
+- Order fulfillment cycle time: ≤ 4 hours for same-day dispatch
+- Warehouse utilization: Target 80–85% to allow for buffer capacity.
+
+4.3 Returns Management
+Customer returns must be processed within 24 hours of receipt.
+- Defective items are quarantined and photographed before vendor return claim.
+- Sellable returns are re-slotted within 4 hours of inspection.
+- Annual shrinkage budget: ≤ 0.8% of total inventory value.

@@ -1,0 +1,99 @@
+VENDOR SERVICE LEVEL AGREEMENT — STANDARD TERMS
+RetailCo India Pvt Ltd
+Effective Date: April 1, 2023
+Document ID: PROC-SLA-2023-V2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. PURPOSE AND SCOPE
+
+This document defines the Service Level Agreements (SLAs) applicable to all Tier-1 and Tier-2
+suppliers registered with RetailCo India Pvt Ltd. These terms supersede all previous vendor
+agreements effective from the date above. All vendors must acknowledge receipt and acceptance
+of this document via the Supplier Portal within 30 days of issuance.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2. DELIVERY PERFORMANCE
+
+2.1 On-Time Delivery (OTD)
+Vendors must achieve an OTD rate of ≥ 95% measured monthly. OTD is defined as delivery
+within the agreed delivery window (±4 hours of the confirmed delivery slot).
+
+2.2 Partial Shipments
+Partial deliveries are permitted only if:
+(a) The vendor notifies RetailCo at least 24 hours before the delivery slot.
+(b) The partial quantity is ≥ 80% of the Purchase Order quantity.
+(c) The balance quantity is delivered within 3 business days.
+
+Failure to meet condition (c) will result in a penalty of 1.5% of the outstanding PO value
+per day, capped at 10% of total PO value.
+
+2.3 Force Majeure
+Delivery failures due to natural disasters, government-mandated shutdowns, or documented
+supply chain disruptions are exempt from penalty if formally notified within 6 hours of
+the triggering event.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+3. PRODUCT QUALITY STANDARDS
+
+3.1 Acceptable Quality Level (AQL)
+RetailCo applies AQL 2.5 sampling for all incoming goods. Shipments with a defect rate
+exceeding 2.5% will be rejected in full and returned at the vendor's expense.
+
+3.2 Shelf Life Requirements
+- Food and beverage products: Minimum 70% of total shelf life remaining at time of delivery.
+- Personal care products: Minimum 60% of shelf life remaining.
+- Products delivered with less than the above shelf life will be treated as defective and returned.
+
+3.3 Labeling Compliance
+All products must comply with FSSAI (for food) and BIS (for non-food) labeling norms.
+Non-compliant products are subject to immediate recall at the vendor's cost.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+4. PRICING AND INVOICING
+
+4.1 Price Stability
+Agreed prices are fixed for one quarter. Vendors must provide a minimum 30-day notice for
+any proposed price revision. RetailCo reserves the right to reject price revisions and source
+from alternate vendors without penalty.
+
+4.2 Invoice Accuracy
+Invoices must match the Purchase Order in terms of:
+- SKU codes and descriptions
+- Quantity shipped and delivered
+- Agreed unit price and applicable GST rates
+
+Discrepancies above ₹5,000 will result in invoice holds until resolution. The target invoice
+accuracy rate is ≥ 99%.
+
+4.3 Payment Terms
+- Tier-1 vendors: Net 30 days from invoice approval
+- Tier-2 vendors: Net 45 days from invoice approval
+- Early payment discount: 1.5% if paid within 10 days (only for Tier-1 vendors)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+5. ESCALATION AND DISPUTE RESOLUTION
+
+5.1 Escalation Matrix
+Level 1 (0–48 hrs): Vendor account manager ↔ RetailCo procurement executive
+Level 2 (48–96 hrs): Vendor regional head ↔ RetailCo procurement manager
+Level 3 (>96 hrs): Vendor MD/CEO ↔ RetailCo CPO + Legal
+
+5.2 Arbitration
+Unresolved disputes will be referred to arbitration under the Indian Arbitration and
+Conciliation Act, 1996, with the seat of arbitration in Bangalore.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+6. SUSTAINABILITY REQUIREMENTS
+
+From FY 2024–25, all Tier-1 vendors must:
+- Submit annual Carbon Disclosure Reports aligned with GHG Protocol Scope 1 and 2.
+- Achieve ≥ 20% recycled content in all packaging by March 2025.
+- Maintain a valid ISO 14001 certification.
+
+Vendors failing to comply will be deprioritized in the annual vendor selection process.

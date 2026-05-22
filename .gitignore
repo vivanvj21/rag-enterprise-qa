@@ -1,0 +1,7 @@
+data/faiss_index*
+data/*.pkl
+evaluation/
+__pycache__/
+*.pyc
+.env
+.DS_Store
