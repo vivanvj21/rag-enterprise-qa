@@ -54,7 +54,14 @@ class SentenceTransformerEmbedder:
 # ─── Chunking ─────────────────────────────────────────────────────────────────
 
 def load_documents(docs_dir: str) -> List[Dict]:
-    """Load documents from a directory, supporting multiple formats via unstructured."""
+    """
+    Load documents from a directory.
+
+    Plain `.txt` files are read directly. Richer formats (`.pdf`, `.docx`,
+    `.doc`, `.pptx`, `.ppt`, `.html`, `.htm`, `.md`) are parsed with
+    `unstructured.partition.auto.partition` when that optional dependency is
+    installed, then joined into text for downstream chunking.
+    """
     docs = []
     doc_path = Path(docs_dir)
 
@@ -64,11 +71,14 @@ def load_documents(docs_dir: str) -> List[Dict]:
     for ext in extensions:
         for path in doc_path.glob(f"*{ext}"):
             try:
-                if ext == '.txt' and not UNSTRUCTURED_AVAILABLE:
-                    # Fallback for txt files if unstructured not available
+                if ext == '.txt':
+                    # Plain text files do not need heavyweight parsing and should
+                    # not trigger optional unstructured/NLTK model downloads.
                     text = path.read_text(encoding="utf-8")
                 else:
-                    # Use unstructured for all formats (including txt if available)
+                    # Use unstructured for richer formats when available.
+                    if not UNSTRUCTURED_AVAILABLE:
+                        continue
                     elements = partition(str(path))
                     text = "\n\n".join([str(el) for el in elements])
 
@@ -154,9 +164,12 @@ class FAISSVectorStore:
 
     def search(self, query_vec: np.ndarray, query_text: str, top_k: int = 5, alpha: float = 0.8) -> List[Dict]:
         """
-        Hybrid search: combine dense (FAISS) and sparse (BM25) scores using Reciprocal Rank Fusion (RRF).
-        Alpha parameter is kept for backward compatibility but not used in RRF.
-        Returns list of documents with combined score.
+        Hybrid search using Reciprocal Rank Fusion (RRF).
+
+        Dense FAISS and sparse BM25 rankings contribute equal rank-based
+        weights: each result adds `1 / (60 + rank)` to the candidate score.
+        The `alpha` argument is kept for backward compatibility but is not
+        used by RRF.
         """
         # Dense search
         query_vec = self._normalize(query_vec.reshape(1, -1))
@@ -292,7 +305,7 @@ def retrieve(query: str, store: FAISSVectorStore, embedder: SentenceTransformerE
              top_k: int = 5) -> Tuple[List[Dict], float]:
     t0 = time.time()
     query_vec = embedder.embed_query(query)
-    # Use hybrid search with default alpha=0.8 (80% dense, 20% BM25)
+    # Hybrid search uses equal rank-based RRF contributions from FAISS and BM25.
     results = store.search(query_vec, query, top_k=top_k, alpha=0.8)
     latency = round((time.time() - t0) * 1000, 1)
     return results, latency

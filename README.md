@@ -90,6 +90,15 @@ Your question: What are the payment terms for Tier-1 vendors?
 
 ---
 
+
+## Implementation Details
+
+- **Embedding dimension** — the default embedding model is `sentence-transformers/all-MiniLM-L6-v2`, which produces 384-dimensional vectors. The model name can be overridden with the `EMBEDDING_MODEL` environment variable; if a different model is selected, the FAISS index dimension is inferred from the generated embeddings at build/load time.
+- **Hybrid retrieval weighting** — dense FAISS and sparse BM25 results are fused with Reciprocal Rank Fusion (RRF), not a fixed 80/20 score blend. Each retriever contributes `1 / (60 + rank)` for each candidate, so both retrievers are weighted equally by rank position, and the top result from either retriever contributes `1/60` before summed scores are sorted.
+- **Document parsing** — `.txt` files are read directly with Python file I/O. `unstructured.partition.auto.partition` is only used for richer non-text formats: `.pdf`, `.docx`, `.doc`, `.pptx`, `.ppt`, `.html`, `.htm`, and `.md`; those files are converted into text elements and joined into the document text used for chunking.
+
+---
+
 ## Evaluation Framework
 
 The pipeline is validated using a RAGAS-inspired evaluation suite with 8 golden QA pairs:
