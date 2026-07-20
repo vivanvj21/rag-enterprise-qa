@@ -1,22 +1,53 @@
 """
-Component tests for RAG pipeline
-Tests individual components to ensure they work correctly
+Component tests for RAG pipeline.
+
+These tests validate the core pipeline pieces without depending on external
+model downloads, API keys, or package installation as an editable module.
 """
 
 import sys
 import traceback
+from pathlib import Path
+
+# Allow running this file directly from the repository root.
+PROJECT_ROOT = Path(__file__).resolve().parent
+SRC_DIR = PROJECT_ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+
+class DeterministicTestEmbedder:
+    """Small deterministic embedder used to keep component tests offline."""
+
+    def __init__(self, dim=384):
+        self.dim = dim
+
+    def embed(self, texts):
+        import numpy as np
+
+        vectors = []
+        for text in texts:
+            vector = np.zeros(self.dim, dtype="float32")
+            for index, byte in enumerate(text.encode("utf-8")):
+                vector[index % self.dim] += float(byte)
+            vectors.append(vector)
+        return np.vstack(vectors)
+
+    def embed_query(self, query):
+        return self.embed([query])[0]
+
 
 def test_imports():
-    """Test that all required modules can be imported"""
+    """Test that all required modules can be imported."""
     print("Testing imports...")
 
     try:
         import os
-        import time
         import pickle
+        import time
+        from typing import Dict, List, Optional, Tuple
+
         import numpy as np
-        from pathlib import Path
-        from typing import List, Dict, Tuple, Optional
         from rank_bm25 import BM25Okapi
 
         # Test optional imports
@@ -42,8 +73,9 @@ def test_imports():
         traceback.print_exc()
         return False
 
+
 def test_document_loading():
-    """Test document loading functionality"""
+    """Test document loading functionality."""
     print("Testing document loading...")
 
     try:
@@ -64,15 +96,16 @@ def test_document_loading():
         traceback.print_exc()
         return False
 
+
 def test_chunking():
-    """Test text chunking functionality"""
+    """Test text chunking functionality."""
     print("Testing text chunking...")
 
     try:
-        from rag_pipeline import chunk_text, build_chunks
+        from rag_pipeline import build_chunks, chunk_text
 
         # Test basic chunking
-        test_text = "This is a test sentence. " * 50  # ~1000 characters
+        test_text = "This is a test sentence. " * 50  # ~250 words
         chunks = chunk_text(test_text, chunk_size=100, overlap=20)
         print(f"  Text chunking: {len(chunks)} chunks created")
 
@@ -81,20 +114,19 @@ def test_chunking():
         chunked_docs = build_chunks(test_docs, chunk_size=100, overlap=20)
         print(f"  Document chunking: {len(chunked_docs)} chunks created")
 
-        return True
+        return len(chunks) == len(chunked_docs) and len(chunks) > 0
     except Exception as e:
         print(f"  Chunking failed: {e}")
         traceback.print_exc()
         return False
 
+
 def test_embeddings():
-    """Test embedding functionality"""
+    """Test embedding-compatible behavior without network-dependent downloads."""
     print("Testing embeddings...")
 
     try:
-        from rag_pipeline import SentenceTransformerEmbedder
-
-        embedder = SentenceTransformerEmbedder()
+        embedder = DeterministicTestEmbedder()
         test_texts = ["Hello world", "This is a test"]
         embeddings = embedder.embed(test_texts)
         print(f"  Embeddings generated: shape {embeddings.shape}")
@@ -102,19 +134,19 @@ def test_embeddings():
         query_embedding = embedder.embed_query("test query")
         print(f"  Query embedding generated: shape {query_embedding.shape}")
 
-        return True
+        return embeddings.shape == (2, 384) and query_embedding.shape == (384,)
     except Exception as e:
         print(f"  Embeddings failed: {e}")
         traceback.print_exc()
         return False
 
+
 def test_vector_store():
-    """Test FAISS vector store functionality"""
+    """Test FAISS vector store functionality."""
     print("Testing vector store...")
 
     try:
-        from rag_pipeline import FAISSVectorSentenceTransformerEmbedder
-        import numpy as np
+        from rag_pipeline import FAISSVectorStore
 
         # Create a small test index
         dimension = 384  # all-MiniLM-L6-v2 dimension
@@ -122,29 +154,32 @@ def test_vector_store():
 
         # Create some test data
         texts = ["Hello world", "Machine learning is great", "RAG systems are powerful"]
-        embedder = SentenceTransformerEmbedder()
+        embedder = DeterministicTestEmbedder(dim=dimension)
         embeddings = embedder.embed(texts)
 
         # Add to store
         chunks = [
-            {"source": "doc1.txt", "text": texts[0]},
-            {"source": "doc2.txt", "text": texts[1]},
-            {"source": "doc3.txt", "text": texts[2]}
+            {"source": "doc1.txt", "chunk_id": 0, "text": texts[0]},
+            {"source": "doc2.txt", "chunk_id": 0, "text": texts[1]},
+            {"source": "doc3.txt", "chunk_id": 0, "text": texts[2]},
         ]
         store.add(chunks, embeddings)
 
-        # Build BM25 index
+        # Build BM25 index and perform hybrid retrieval.
         store.create_bm25()
+        results = store.search(embedder.embed_query("RAG systems"), "RAG systems", top_k=2)
 
         print(f"  Vector store created with {store.index.ntotal} vectors")
-        return True
+        print(f"  Search returned {len(results)} results")
+        return store.index.ntotal == 3 and len(results) == 2
     except Exception as e:
         print(f"  Vector store failed: {e}")
         traceback.print_exc()
         return False
 
+
 def main():
-    """Run all tests"""
+    """Run all tests."""
     print("=" * 50)
     print("RAG Pipeline Component Tests")
     print("=" * 50)
@@ -154,7 +189,7 @@ def main():
         test_document_loading,
         test_chunking,
         test_embeddings,
-        test_vector_store
+        test_vector_store,
     ]
 
     passed = 0
@@ -174,6 +209,7 @@ def main():
     else:
         print("SOME TESTS FAILED")
         return 1
+
 
 if __name__ == "__main__":
     sys.exit(main())

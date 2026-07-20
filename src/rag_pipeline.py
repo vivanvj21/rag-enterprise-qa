@@ -64,11 +64,14 @@ def load_documents(docs_dir: str) -> List[Dict]:
     for ext in extensions:
         for path in doc_path.glob(f"*{ext}"):
             try:
-                if ext == '.txt' and not UNSTRUCTURED_AVAILABLE:
-                    # Fallback for txt files if unstructured not available
+                if ext == '.txt':
+                    # Plain text files do not need heavyweight parsing and should
+                    # not trigger optional unstructured/NLTK model downloads.
                     text = path.read_text(encoding="utf-8")
                 else:
-                    # Use unstructured for all formats (including txt if available)
+                    # Use unstructured for richer formats when available.
+                    if not UNSTRUCTURED_AVAILABLE:
+                        continue
                     elements = partition(str(path))
                     text = "\n\n".join([str(el) for el in elements])
 
