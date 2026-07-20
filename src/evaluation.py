@@ -10,6 +10,10 @@ import time
 from pathlib import Path
 from typing import List, Dict
 
+# Import rag_pipeline to ensure classes are available for type hints
+import rag_pipeline
+from rag_pipeline import FAISSVectorStore, SentenceTransformerEmbedder
+
 
 # ─── Golden QA Dataset ────────────────────────────────────────────────────────
 
@@ -169,10 +173,15 @@ def print_report(report: Dict):
 if __name__ == "__main__":
     import sys, os
     sys.path.insert(0, os.path.dirname(__file__))
-    from rag_pipeline import load_index, TFIDFEmbedder, FAISSVectorStore  # noqa: ensure classes are importable for pickle
+    from rag_pipeline import FAISSVectorStore, SentenceTransformerEmbedder
 
     INDEX_PATH = str(Path(__file__).parent.parent / "data" / "faiss_index")
-    store, embedder = load_index(INDEX_PATH)
+    # Create embedder without pickle
+    model_name = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+    embedder = SentenceTransformerEmbedder(model_name=model_name)
+    # Determine dimension by embedding a test string
+    dim = len(embedder.embed(["test"])[0])
+    store = FAISSVectorStore.load(INDEX_PATH, dim)
 
     report = run_evaluation(store, embedder, use_llm=False)
     print_report(report)

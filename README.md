@@ -8,8 +8,8 @@ A production-grade Retrieval-Augmented Generation (RAG) pipeline over 500+ pages
 
 ```
 ┌─────────────┐     ┌──────────────────┐     ┌──────────────┐     ┌──────────────┐
-│  Documents  │────▶│  Chunker + TF-IDF │────▶│ FAISS Index  │────▶│  Top-K       │
-│  (.txt/.pdf)│     │  Embedder         │     │  (cosine sim)│     │  Chunks      │
+│  Documents  │────▶│  Chunker + Embedder│────▶│ FAISS Index  │────▶│  Top-K       │
+│  (.txt/.pdf)│     │  (SentenceTransformer)│ │  (cosine sim)│     │  Chunks      │
 └─────────────┘     └──────────────────┘     └──────────────┘     └──────┬───────┘
                                                                            │
                                                                     ┌──────▼───────┐
@@ -106,7 +106,7 @@ The pipeline is validated using a RAGAS-inspired evaluation suite with 8 golden 
 ## Design Decisions
 
 - **Chunking with overlap** — 500-word chunks with 80-word overlap to preserve context at boundaries
-- **TF-IDF embeddings** — lightweight, no GPU needed; swap for `sentence-transformers` or Vertex AI in production
+- **SentenceTransformer embeddings** — using `all-MiniLM-L6-v2` (384-dim, CPU-efficient); upgrade path to BGE-M3 or Vertex AI for production
 - **FAISS IndexFlatIP** — inner product with L2-normalized vectors = cosine similarity
 - **Grounded system prompt** — model is explicitly constrained to answer only from retrieved context, reducing hallucination
 - **Modular design** — retriever, LLM, and evaluator are fully decoupled; easy to swap any component
@@ -117,7 +117,7 @@ The pipeline is validated using a RAGAS-inspired evaluation suite with 8 golden 
 
 | Component | Current | Production |
 |---|---|---|
-| Embeddings | TF-IDF | `sentence-transformers` / Vertex AI Embeddings |
+| Embeddings | SentenceTransformer (all-MiniLM-L6-v2) | `sentence-transformers` / Vertex AI Embeddings |
 | LLM | Claude via API | Claude on Vertex AI (GCP) |
 | Vector Store | FAISS local | Vertex AI Vector Search / Pinecone |
 | Documents | .txt files | PDF ingestion via `pypdf`, GCS bucket |
